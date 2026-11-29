@@ -1219,7 +1219,7 @@ export default function App() {
         : `Mã QR của nhân viên ${matchedQrStaff.fullName} (${matchedQrStaff.employeeId}) đã hết hạn hoặc đã bị thu hồi để cấp lại mã mới.`;
 
       return (
-        <div className="min-h-dvh bg-[#020617] text-slate-100 flex items-center justify-center p-4">
+        <div className="min-h-dvh bg-[#020617] text-slate-100 flex items-center justify-center safe-area-page">
           <div className="bg-slate-900 border border-rose-800/70 rounded-2xl p-6 max-w-md w-full text-center space-y-4 shadow-2xl">
             <div className="w-12 h-12 mx-auto rounded-2xl bg-rose-950 border border-rose-700/70 flex items-center justify-center text-rose-400">
               <ShieldOff className="w-6 h-6" />
@@ -1246,7 +1246,7 @@ export default function App() {
 
     if (isPublicCatalogOpen) {
       return (
-        <div className="min-h-dvh bg-[#020617] text-slate-100 flex flex-col">
+        <div className="min-h-dvh bg-[#020617] text-slate-100 flex flex-col safe-area-inset-shell">
           <main className="flex-1 overflow-y-auto custom-scrollbar">
             <AppCatalogBrochure
               isPublicView={true}
@@ -1751,7 +1751,7 @@ export default function App() {
   const isQrcodeKioskAccount = currentUser.role === 'qrcode';
 
   return (
-    <div className="flex h-dvh bg-[#020617] overflow-hidden text-slate-100 relative">
+    <div className="flex h-dvh bg-[#020617] overflow-hidden text-slate-100 relative safe-area-inset-shell">
       {!isQrcodeKioskAccount && (
         <Sidebar
           tabs={visibleTabs}

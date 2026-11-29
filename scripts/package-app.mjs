@@ -117,6 +117,20 @@ function findMakensis() {
   return null;
 }
 
+function findFilesRecursive(dir, filename) {
+  const results = [];
+  if (!fs.existsSync(dir)) return results;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...findFilesRecursive(fullPath, filename));
+    } else if (entry.name === filename) {
+      results.push(fullPath);
+    }
+  }
+  return results;
+}
+
 function patchAndroidProject() {
   const manifestPath = path.join(ROOT, 'android', 'app', 'src', 'main', 'AndroidManifest.xml');
   if (fs.existsSync(manifestPath)) {
@@ -135,6 +149,65 @@ function patchAndroidProject() {
       }
     }
     fs.writeFileSync(manifestPath, manifest, 'utf8');
+  }
+
+  // Fix Android 15+ edge-to-edge overlap with status bar notifications & bottom navigation bar
+  const javaRoot = path.join(ROOT, 'android', 'app', 'src', 'main', 'java');
+  const mainActivities = findFilesRecursive(javaRoot, 'MainActivity.java');
+  for (const activityPath of mainActivities) {
+    let pkgName = 'com.newprotecvina.hrm';
+    try {
+      const existing = fs.readFileSync(activityPath, 'utf8');
+      const pkgMatch = existing.match(/^\s*package\s+([a-zA-Z0-9_.]+)\s*;/m);
+      if (pkgMatch) pkgName = pkgMatch[1];
+    } catch {
+      // use default package name
+    }
+    const patchedJava = `package ${pkgName};
+
+import android.graphics.Color;
+import android.os.Bundle;
+import android.view.View;
+import android.view.Window;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        Window window = getWindow();
+        if (window != null) {
+            int bgColor = Color.parseColor("#020617");
+            window.setStatusBarColor(bgColor);
+            window.setNavigationBarColor(bgColor);
+            window.getDecorView().setBackgroundColor(bgColor);
+            WindowInsetsControllerCompat controller =
+                WindowCompat.getInsetsController(window, window.getDecorView());
+            if (controller != null) {
+                controller.setAppearanceLightStatusBars(false);
+                controller.setAppearanceLightNavigationBars(false);
+            }
+            View contentView = findViewById(android.R.id.content);
+            if (contentView != null) {
+                ViewCompat.setOnApplyWindowInsetsListener(contentView, (view, windowInsets) -> {
+                    Insets bars = windowInsets.getInsets(
+                        WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
+                    );
+                    view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                    return WindowInsetsCompat.CONSUMED;
+                });
+            }
+        }
+    }
+}
+`;
+    fs.writeFileSync(activityPath, patchedJava, 'utf8');
   }
 
   const iconSrc = path.join(ROOT, 'public', 'pwa-512x512.png');

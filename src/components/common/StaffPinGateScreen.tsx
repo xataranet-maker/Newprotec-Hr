@@ -63,7 +63,7 @@ export const StaffPinGateScreen: React.FC<StaffPinGateScreenProps> = ({
   };
 
   return (
-    <div className="min-h-dvh bg-[#020617] text-slate-100 flex items-center justify-center p-4">
+    <div className="min-h-dvh bg-[#020617] text-slate-100 flex items-center justify-center safe-area-page">
       <div className="bg-slate-900 border border-slate-700/80 rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-2xl">
         <div className="w-12 h-12 mx-auto rounded-2xl bg-cyan-500/15 border border-cyan-500/40 flex items-center justify-center text-cyan-400">
           {mode === 'force_change' ? <ShieldCheck className="w-6 h-6" /> : <Key className="w-6 h-6" />}

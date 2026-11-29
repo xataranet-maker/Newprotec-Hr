@@ -227,7 +227,7 @@ export const Login: React.FC<LoginProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#020810] flex flex-col justify-between gap-6 p-4 sm:p-8 select-none text-slate-100 relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#020810] flex flex-col justify-between gap-6 safe-area-page select-none text-slate-100 relative overflow-x-hidden">
       {/* Animated 3D Liquid-Metal Cyan Wave Backdrop (Matching Glassy Login V3) */}
       <div
         aria-hidden="true"
