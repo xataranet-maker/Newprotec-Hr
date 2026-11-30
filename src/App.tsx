@@ -16,6 +16,7 @@ import { AdminQRLoginScanner } from './components/common/AdminQRLoginScanner';
 import { QrcodeStationLoginGate } from './components/common/QrcodeStationLoginGate';
 import { AdminContactFooter } from './components/common/AdminContactFooter';
 import { StaffPinGateScreen } from './components/common/StaffPinGateScreen';
+import { GlassyWaveBackdrop } from './components/common/GlassyWaveBackdrop';
 import { applyPageSeo } from './lib/seo';
 import { staffNeedsFirstPinChange } from './lib/staffPin';
 import {
@@ -1088,8 +1089,9 @@ export default function App() {
     if (qrRouteParams) {
       if (!initialSyncDone && !matchedQrStaff) {
         return (
-          <div className="min-h-dvh bg-[#020617] text-slate-100 flex items-center justify-center p-4">
-            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 max-w-sm w-full text-center space-y-3 shadow-2xl">
+          <div className="min-h-dvh bg-[#020810] text-slate-100 flex items-center justify-center safe-area-page relative overflow-hidden">
+            <GlassyWaveBackdrop variant="vivid" />
+            <div className="relative z-10 bg-slate-900/85 backdrop-blur-xl border border-slate-800 rounded-2xl p-6 max-w-sm w-full text-center space-y-3 shadow-2xl">
               <div className="w-12 h-12 mx-auto rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
                 <Loader2 className="w-6 h-6 animate-spin" />
               </div>
@@ -1151,8 +1153,9 @@ export default function App() {
         };
 
         return (
-          <div className="min-h-dvh bg-[#020617] text-slate-100 flex flex-col">
-            <header className="h-14 bg-slate-950/95 border-b border-slate-800/90 px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0">
+          <div className="min-h-dvh bg-[#020810] text-slate-100 flex flex-col safe-area-inset-shell relative overflow-hidden">
+            <GlassyWaveBackdrop variant="balanced" />
+            <header className="relative z-10 h-14 bg-[#07111e]/80 backdrop-blur-xl border-b border-slate-800/90 px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/40 flex items-center justify-center text-cyan-400 shrink-0">
                   <QrCode className="w-4 h-4" />
@@ -1180,7 +1183,7 @@ export default function App() {
               </button>
             </header>
 
-            <main className="flex-1 overflow-y-auto custom-scrollbar">
+            <main className="relative z-10 flex-1 overflow-y-auto custom-scrollbar">
               <EmployeeProfile
                 currentUser={qrUser}
                 staffInfo={matchedQrStaff}
@@ -1219,8 +1222,9 @@ export default function App() {
         : `Mã QR của nhân viên ${matchedQrStaff.fullName} (${matchedQrStaff.employeeId}) đã hết hạn hoặc đã bị thu hồi để cấp lại mã mới.`;
 
       return (
-        <div className="min-h-dvh bg-[#020617] text-slate-100 flex items-center justify-center safe-area-page">
-          <div className="bg-slate-900 border border-rose-800/70 rounded-2xl p-6 max-w-md w-full text-center space-y-4 shadow-2xl">
+        <div className="min-h-dvh bg-[#020810] text-slate-100 flex items-center justify-center safe-area-page relative overflow-hidden">
+          <GlassyWaveBackdrop variant="vivid" />
+          <div className="relative z-10 bg-slate-900/85 backdrop-blur-xl border border-rose-800/70 rounded-2xl p-6 max-w-md w-full text-center space-y-4 shadow-2xl">
             <div className="w-12 h-12 mx-auto rounded-2xl bg-rose-950 border border-rose-700/70 flex items-center justify-center text-rose-400">
               <ShieldOff className="w-6 h-6" />
             </div>
@@ -1246,8 +1250,9 @@ export default function App() {
 
     if (isPublicCatalogOpen) {
       return (
-        <div className="min-h-dvh bg-[#020617] text-slate-100 flex flex-col safe-area-inset-shell">
-          <main className="flex-1 overflow-y-auto custom-scrollbar">
+        <div className="min-h-dvh bg-[#020810] text-slate-100 flex flex-col safe-area-inset-shell relative overflow-hidden">
+          <GlassyWaveBackdrop variant="balanced" />
+          <main className="relative z-10 flex-1 overflow-y-auto custom-scrollbar">
             <AppCatalogBrochure
               isPublicView={true}
               onBackToLogin={() => {
@@ -1256,7 +1261,7 @@ export default function App() {
               }}
             />
           </main>
-          <AdminContactFooter variant="bar" />
+          <AdminContactFooter variant="bar" className="relative z-10" />
           <PWAPrompt installerLinks={installerLinks} />
         </div>
       );
@@ -1751,7 +1756,8 @@ export default function App() {
   const isQrcodeKioskAccount = currentUser.role === 'qrcode';
 
   return (
-    <div className="flex h-dvh bg-[#020617] overflow-hidden text-slate-100 relative safe-area-inset-shell">
+    <div className="flex h-dvh bg-[#020810] overflow-hidden text-slate-100 relative safe-area-inset-shell">
+      <GlassyWaveBackdrop variant="balanced" />
       {!isQrcodeKioskAccount && (
         <Sidebar
           tabs={visibleTabs}
@@ -1773,7 +1779,7 @@ export default function App() {
           onLogout={() => window.location.reload()}
         />
       )}
-      <div className="flex-1 flex flex-col h-full overflow-hidden w-full min-w-0">
+      <div className="relative z-10 flex-1 flex flex-col h-full overflow-hidden w-full min-w-0">
         {!isQrcodeKioskAccount && (
           <TopBar
             currentUser={currentUser}
@@ -1801,7 +1807,7 @@ export default function App() {
           />
         )}
 
-        <main className="flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-hidden relative bg-[#020617] custom-scrollbar">{renderContent()}</main>
+        <main className="flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-hidden relative bg-transparent custom-scrollbar">{renderContent()}</main>
         <AdminContactFooter variant="bar" />
       </div>
 

@@ -255,7 +255,7 @@ export const AdminQRLoginScanner: React.FC<AdminQRLoginScannerProps> = ({ curren
   };
 
   return (
-    <div className="min-h-full bg-[#020617] text-slate-100 p-4 sm:p-6 flex flex-col items-center">
+    <div className="min-h-full bg-transparent text-slate-100 p-4 sm:p-6 flex flex-col items-center">
       <div className="w-full max-w-4xl space-y-4">
         {/* Header Card */}
         <div className="bg-slate-900/90 border border-cyan-500/30 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-xl">

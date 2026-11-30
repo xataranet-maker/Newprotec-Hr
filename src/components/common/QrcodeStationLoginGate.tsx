@@ -24,6 +24,7 @@ import {
 } from '../../lib/qrLogin';
 import { playSuccessChime } from '../../lib/attendanceQr';
 import { AdminContactFooter } from './AdminContactFooter';
+import { GlassyWaveBackdrop } from './GlassyWaveBackdrop';
 
 interface QrcodeStationLoginGateProps {
   onApprovedQrcodeLogin: (approvedByName?: string) => void;
@@ -134,7 +135,8 @@ export const QrcodeStationLoginGate: React.FC<QrcodeStationLoginGateProps> = ({
   };
 
   return (
-    <div className="min-h-dvh bg-[#020617] text-slate-100 flex flex-col justify-between safe-area-page select-none relative overflow-hidden">
+    <div className="min-h-dvh bg-[#020810] text-slate-100 flex flex-col justify-between safe-area-page select-none relative overflow-hidden">
+      <GlassyWaveBackdrop variant="vivid" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(16,185,129,0.12),transparent_58%)]" />
 
       {/* Header */}

@@ -40,6 +40,7 @@ import { MATRIX_UPDATED_EVENT } from '../../lib/matrixTimekeeping';
 import { getDefaultAvatarForEmployee } from '../../lib/avatarUtils';
 import { KioskCircuitScreensaver } from './KioskCircuitScreensaver';
 import { KioskRemoteLoginModal } from './KioskRemoteLoginModal';
+import { GlassyWaveBackdrop } from './GlassyWaveBackdrop';
 import { EmployeeFaceSettingsModal } from './EmployeeFaceSettingsModal';
 
 const KIOSK_IDLE_TIMEOUT_MS = 60_000; // 1 phút không có nhận diện người chấm công
@@ -575,10 +576,11 @@ export const AttendanceQRKiosk: React.FC<AttendanceQRKioskProps> = ({
       }}
       className={
         isFullscreen
-          ? 'fixed inset-0 z-[95] bg-[#020617] text-slate-100 p-3 sm:p-6 overflow-y-auto flex flex-col items-center justify-start sm:justify-center'
-          : 'min-h-full bg-[#020617] text-slate-100 p-4 sm:p-6 flex flex-col items-center justify-center relative overflow-hidden'
+          ? 'fixed inset-0 z-[95] bg-[#020810] text-slate-100 safe-area-page overflow-y-auto flex flex-col items-center justify-start sm:justify-center'
+          : 'min-h-full bg-transparent text-slate-100 p-4 sm:p-6 flex flex-col items-center justify-center relative overflow-hidden'
       }
     >
+      {isFullscreen && <GlassyWaveBackdrop variant="vivid" />}
       {isIdleScreensaver && (
         <KioskCircuitScreensaver
           now={now}

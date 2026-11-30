@@ -470,7 +470,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         {/* Tổng nhân lực */}
         <div
           onClick={() => onNavigate('staff_list')}
-          className="p-4 rounded-xl bg-[#0a1222] border border-slate-800 hover:border-cyan-500/40 transition-all cursor-pointer group"
+          className="p-4 rounded-xl bg-[#0a1222]/80 backdrop-blur-md border border-slate-800 hover:border-cyan-500/40 transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Tổng Nhân Lực</span>
@@ -494,7 +494,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         {/* Nhân lực ca ngày */}
         <div
           onClick={() => onNavigate('hr_matrix_timekeeping')}
-          className="p-4 rounded-xl bg-[#0a1222] border border-slate-800 hover:border-amber-500/40 transition-all cursor-pointer group"
+          className="p-4 rounded-xl bg-[#0a1222]/80 backdrop-blur-md border border-slate-800 hover:border-amber-500/40 transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Nhân Lực Ca Ngày</span>
@@ -519,7 +519,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         {/* Nhân lực ca đêm */}
         <div
           onClick={() => onNavigate('hr_matrix_timekeeping')}
-          className="p-4 rounded-xl bg-[#0a1222] border border-slate-800 hover:border-purple-500/40 transition-all cursor-pointer group"
+          className="p-4 rounded-xl bg-[#0a1222]/80 backdrop-blur-md border border-slate-800 hover:border-purple-500/40 transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Nhân Lực Ca Đêm</span>
@@ -544,7 +544,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         {/* Số nhân viên đi làm */}
         <div
           onClick={() => onNavigate('hr_matrix_timekeeping')}
-          className="p-4 rounded-xl bg-[#0a1222] border border-slate-800 hover:border-emerald-500/40 transition-all cursor-pointer group"
+          className="p-4 rounded-xl bg-[#0a1222]/80 backdrop-blur-md border border-slate-800 hover:border-emerald-500/40 transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Số NV Đi Làm</span>
@@ -569,7 +569,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         {/* Số nhân viên nghỉ */}
         <div
           onClick={() => onNavigate('hr_leaves')}
-          className="p-4 rounded-xl bg-[#0a1222] border border-slate-800 hover:border-rose-500/40 transition-all cursor-pointer group"
+          className="p-4 rounded-xl bg-[#0a1222]/80 backdrop-blur-md border border-slate-800 hover:border-rose-500/40 transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Số NV Nghỉ / Vắng</span>
@@ -595,7 +595,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       {/* 2. TOP INSIGHTS & RANKINGS (TĂNG CA NHIỀU/ÍT NHẤT, NGHỈ NHIỀU NHẤT, QUÊN QUẸT THẺ NHIỀU NHẤT) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
         {/* Top Tăng ca nhiều nhất */}
-        <div className="p-4 rounded-xl bg-[#0a1222] border border-slate-800 space-y-3">
+        <div className="p-4 rounded-xl bg-[#0a1222]/80 backdrop-blur-md border border-slate-800 space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-slate-800">
             <div className="flex items-center gap-2">
               <div className="p-1.5 rounded-lg bg-cyan-950 text-cyan-400 border border-cyan-500/30">
@@ -630,7 +630,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
 
         {/* Top Tăng ca ít nhất */}
-        <div className="p-4 rounded-xl bg-[#0a1222] border border-slate-800 space-y-3">
+        <div className="p-4 rounded-xl bg-[#0a1222]/80 backdrop-blur-md border border-slate-800 space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-slate-800">
             <div className="flex items-center gap-2">
               <div className="p-1.5 rounded-lg bg-amber-950 text-amber-400 border border-amber-500/30">
@@ -665,7 +665,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
 
         {/* Top Nghỉ nhiều nhất */}
-        <div className="p-4 rounded-xl bg-[#0a1222] border border-slate-800 space-y-3">
+        <div className="p-4 rounded-xl bg-[#0a1222]/80 backdrop-blur-md border border-slate-800 space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-slate-800">
             <div className="flex items-center gap-2">
               <div className="p-1.5 rounded-lg bg-rose-950 text-rose-400 border border-rose-500/30">
@@ -700,7 +700,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
 
         {/* Top Quên quẹt thẻ nhiều nhất */}
-        <div className="p-4 rounded-xl bg-[#0a1222] border border-slate-800 space-y-3">
+        <div className="p-4 rounded-xl bg-[#0a1222]/80 backdrop-blur-md border border-slate-800 space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-slate-800">
             <div className="flex items-center gap-2">
               <div className="p-1.5 rounded-lg bg-purple-950 text-purple-400 border border-purple-500/30">
@@ -742,7 +742,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       {/* 2B. DANH SÁCH THỐNG KÊ CHI TIẾT: TC NHIỀU, TC ÍT, QUÊN QUẸT THẺ */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Danh sách Tăng Ca Nhiều */}
-        <div className="p-4 rounded-xl bg-[#0a1222] border border-slate-800 flex flex-col space-y-3">
+        <div className="p-4 rounded-xl bg-[#0a1222]/80 backdrop-blur-md border border-slate-800 flex flex-col space-y-3">
           <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
             <div className="flex items-center gap-2 min-w-0">
               <div className="p-1.5 rounded-lg bg-cyan-950 text-cyan-400 border border-cyan-500/30 shrink-0">
@@ -827,7 +827,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
 
         {/* Danh sách Tăng Ca Ít */}
-        <div className="p-4 rounded-xl bg-[#0a1222] border border-slate-800 flex flex-col space-y-3">
+        <div className="p-4 rounded-xl bg-[#0a1222]/80 backdrop-blur-md border border-slate-800 flex flex-col space-y-3">
           <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
             <div className="flex items-center gap-2 min-w-0">
               <div className="p-1.5 rounded-lg bg-amber-950 text-amber-400 border border-amber-500/30 shrink-0">
@@ -912,7 +912,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
 
         {/* Danh sách Quên Quẹt Thẻ (Chưa làm đơn NPT-FM-008) */}
-        <div className="p-4 rounded-xl bg-[#0a1222] border border-slate-800 flex flex-col space-y-3">
+        <div className="p-4 rounded-xl bg-[#0a1222]/80 backdrop-blur-md border border-slate-800 flex flex-col space-y-3">
           <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
             <div className="flex items-center gap-2 min-w-0">
               <div className="p-1.5 rounded-lg bg-purple-950 text-purple-400 border border-purple-500/30 shrink-0">
@@ -991,7 +991,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
       {/* 3. QUICK NAVIGATION & ANNOUNCEMENTS */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 p-4 rounded-xl bg-[#0a1222] border border-slate-800 space-y-4">
+        <div className="lg:col-span-2 p-4 rounded-xl bg-[#0a1222]/80 backdrop-blur-md border border-slate-800 space-y-4">
           <h2 className="text-sm font-bold text-slate-100 uppercase tracking-wider flex items-center gap-2">
             <ClipboardCheck className="w-4 h-4 text-emerald-400" />
             <span>Truy Cập Nhanh Phân Hệ HC &amp; NS</span>
@@ -1055,7 +1055,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
 
         {/* Thông báo HC-NS */}
-        <div className="p-4 rounded-xl bg-[#0a1222] border border-slate-800 space-y-3">
+        <div className="p-4 rounded-xl bg-[#0a1222]/80 backdrop-blur-md border border-slate-800 space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-slate-800">
             <h2 className="font-bold text-white uppercase tracking-wider text-xs flex items-center gap-2">
               <Megaphone className="w-4 h-4 text-cyan-400" />

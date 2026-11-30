@@ -205,7 +205,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         ref={asideRef}
         onMouseMove={handleSidebarMouseMove}
         onMouseLeave={() => setHoveredPointer(null)}
-        className={`fixed inset-y-0 left-0 z-50 md:relative md:inset-auto md:z-20 flex flex-col h-full w-[264px] bg-[#0b0f17] border-r border-slate-800/80 shadow-2xl md:shadow-none transition-[width,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none select-none shrink-0 overflow-hidden safe-area-top safe-area-bottom ${
+        className={`fixed inset-y-0 left-0 z-50 md:relative md:inset-auto md:z-20 flex flex-col h-full w-[264px] bg-[#070f1d]/82 backdrop-blur-xl border-r border-slate-800/80 shadow-2xl md:shadow-none transition-[width,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none select-none shrink-0 overflow-hidden safe-area-top safe-area-bottom ${
           isOpen
             ? 'translate-x-0 pointer-events-auto'
             : '-translate-x-full pointer-events-none md:pointer-events-auto md:translate-x-0'

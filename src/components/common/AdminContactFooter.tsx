@@ -46,7 +46,7 @@ export const AdminContactFooter: React.FC<AdminContactFooterProps> = ({
 
   return (
     <footer
-      className={`shrink-0 w-full bg-slate-950/95 border-t border-slate-800/80 px-3 sm:px-5 py-1.5 text-[11px] text-slate-400 ${className}`}
+      className={`shrink-0 w-full bg-[#060d18]/78 backdrop-blur-md border-t border-slate-800/80 px-3 sm:px-5 py-1.5 text-[11px] text-slate-400 ${className}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <span className="font-mono text-[10px] text-slate-500 hidden md:inline">

@@ -24,6 +24,7 @@ import { AdminContactFooter } from './AdminContactFooter';
 import { getEffectiveStaffPin } from '../../lib/staffPin';
 import { InstallerDownloadLinks } from '../../lib/installerLinks';
 import { isPackagedAppShell } from '../../lib/apiBase';
+import { GlassyWaveBackdrop } from './GlassyWaveBackdrop';
 
 const REMEMBER_USER_KEY = 'newprotec_remember_login_id';
 
@@ -228,106 +229,8 @@ export const Login: React.FC<LoginProps> = ({
 
   return (
     <div className="min-h-screen bg-[#020810] flex flex-col justify-between gap-6 safe-area-page select-none text-slate-100 relative overflow-x-hidden">
-      {/* Animated 3D Liquid-Metal Cyan Wave Backdrop (Matching Glassy Login V3) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 overflow-hidden z-0"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_25%_20%,rgba(14,116,144,0.34),transparent_60%),radial-gradient(ellipse_at_80%_78%,rgba(2,132,199,0.28),transparent_58%),linear-gradient(145deg,#020810_0%,#041522_45%,#020912_100%)]" />
-
-        {/* Flowing Liquid Ribbon Layer A */}
-        <svg
-          viewBox="0 0 1440 900"
-          preserveAspectRatio="xMidYMid slice"
-          className="absolute -inset-12 w-[112%] h-[112%] opacity-90 animate-glassy-wave-a"
-        >
-          <defs>
-            <linearGradient id="ribbonCyanA" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#082f49" stopOpacity="0.15" />
-              <stop offset="35%" stopColor="#0ea5e9" stopOpacity="0.48" />
-              <stop offset="55%" stopColor="#67e8f9" stopOpacity="0.78" />
-              <stop offset="80%" stopColor="#0284c7" stopOpacity="0.32" />
-              <stop offset="100%" stopColor="#041524" stopOpacity="0.05" />
-            </linearGradient>
-            <linearGradient id="ribbonDeepA" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#04121f" stopOpacity="0.9" />
-              <stop offset="50%" stopColor="#0c4a6e" stopOpacity="0.6" />
-              <stop offset="100%" stopColor="#030d18" stopOpacity="0.95" />
-            </linearGradient>
-            <filter id="waveSoftGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="12" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-
-          <path
-            d="M-120,260 C220,70 460,520 820,320 C1120,150 1320,380 1580,190 L1580,540 C1280,690 1010,360 720,560 C410,770 160,460 -120,620 Z"
-            fill="url(#ribbonDeepA)"
-          />
-          <path
-            d="M-140,340 C190,150 470,540 830,340 C1140,170 1330,410 1590,220"
-            fill="none"
-            stroke="url(#ribbonCyanA)"
-            strokeWidth="26"
-            filter="url(#waveSoftGlow)"
-          />
-          <path
-            d="M-140,346 C190,156 470,546 830,346 C1140,176 1330,416 1590,226"
-            fill="none"
-            stroke="#a5f3fc"
-            strokeOpacity="0.45"
-            strokeWidth="3"
-          />
-        </svg>
-
-        {/* Flowing Counter Ribbon Layer B */}
-        <svg
-          viewBox="0 0 1440 900"
-          preserveAspectRatio="xMidYMid slice"
-          className="absolute -inset-10 w-[110%] h-[110%] opacity-85 animate-glassy-wave-b"
-        >
-          <defs>
-            <linearGradient id="ribbonCyanB" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#031524" stopOpacity="0.1" />
-              <stop offset="30%" stopColor="#06b6d4" stopOpacity="0.42" />
-              <stop offset="58%" stopColor="#38bdf8" stopOpacity="0.72" />
-              <stop offset="100%" stopColor="#082f49" stopOpacity="0.15" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M-100,660 C240,420 580,820 960,550 C1220,370 1390,620 1560,460 L1560,920 L-100,920 Z"
-            fill="#041524"
-            fillOpacity="0.65"
-          />
-          <path
-            d="M-120,620 C240,380 560,760 940,510 C1220,320 1380,580 1560,430"
-            fill="none"
-            stroke="url(#ribbonCyanB)"
-            strokeWidth="20"
-          />
-          <path
-            d="M-100,520 C260,720 620,280 980,540 C1240,710 1410,490 1580,590"
-            fill="none"
-            stroke="#22d3ee"
-            strokeOpacity="0.28"
-            strokeWidth="12"
-          />
-          <path
-            d="M-120,622 C240,382 560,762 940,512 C1220,322 1380,582 1560,432"
-            fill="none"
-            stroke="#cffafe"
-            strokeOpacity="0.38"
-            strokeWidth="2.5"
-          />
-        </svg>
-
-        {/* Ambient Refractor Glows Behind Card */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full bg-cyan-500/14 blur-[110px] animate-glassy-orb" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_38%,rgba(2,6,15,0.72)_100%)]" />
-      </div>
+      {/* Animated 3D Liquid-Metal Cyan Wave Backdrop */}
+      <GlassyWaveBackdrop variant="vivid" />
 
       {/* Slim Glass Header Bar */}
       <header className="relative z-10 flex flex-col md:flex-row md:justify-between md:items-center gap-3 max-w-6xl mx-auto w-full">

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Key, ShieldCheck, ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import { StaffRecord } from '../../types';
 import { DEFAULT_STAFF_PIN, getEffectiveStaffPin, validateNewStaffPin } from '../../lib/staffPin';
+import { GlassyWaveBackdrop } from './GlassyWaveBackdrop';
 
 interface StaffPinGateScreenProps {
   staff: StaffRecord;
@@ -63,8 +64,9 @@ export const StaffPinGateScreen: React.FC<StaffPinGateScreenProps> = ({
   };
 
   return (
-    <div className="min-h-dvh bg-[#020617] text-slate-100 flex items-center justify-center safe-area-page">
-      <div className="bg-slate-900 border border-slate-700/80 rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-2xl">
+    <div className="min-h-dvh bg-[#020810] text-slate-100 flex items-center justify-center safe-area-page relative overflow-hidden">
+      <GlassyWaveBackdrop variant="vivid" />
+      <div className="relative z-10 bg-slate-900/90 backdrop-blur-xl border border-slate-700/80 rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-2xl">
         <div className="w-12 h-12 mx-auto rounded-2xl bg-cyan-500/15 border border-cyan-500/40 flex items-center justify-center text-cyan-400">
           {mode === 'force_change' ? <ShieldCheck className="w-6 h-6" /> : <Key className="w-6 h-6" />}
         </div>

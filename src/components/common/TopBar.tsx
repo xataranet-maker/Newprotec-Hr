@@ -61,7 +61,7 @@ export const TopBar: React.FC<TopBarProps> = ({
     <header
       className={`${
         hideOnMobile ? 'hidden md:flex' : 'flex'
-      } h-14 bg-slate-900/90 border-b border-slate-800 backdrop-blur-md px-4 items-center justify-between text-xs font-medium z-30 select-none shrink-0`}
+      } h-14 bg-[#07111e]/78 border-b border-slate-800/80 backdrop-blur-xl px-4 items-center justify-between text-xs font-medium z-30 select-none shrink-0`}
     >
       {/* Zone 1: Mobile Menu Trigger & Context Breadcrumbs */}
       <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 pr-2">
