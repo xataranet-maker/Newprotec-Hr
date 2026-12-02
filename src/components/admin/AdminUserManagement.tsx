@@ -84,6 +84,35 @@ export const AdminUserManagement: React.FC<AdminUserManagementProps> = ({
   const [repoInput, setRepoInput] = useState('');
   const [linkError, setLinkError] = useState<string | null>(null);
 
+  // Password change modal state
+  const [passwordModalUser, setPasswordModalUser] = useState<UserAccount | null>(null);
+  const [changePassVal, setChangePassVal] = useState('');
+  const [confirmPassVal, setConfirmPassVal] = useState('');
+  const [showPassToggle, setShowPassToggle] = useState(false);
+
+  const handleSavePasswordChange = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!passwordModalUser) return;
+    if (changePassVal.trim().length < 4) {
+      alert('Mật khẩu mới phải có ít nhất 4 ký tự!');
+      return;
+    }
+    if (changePassVal !== confirmPassVal) {
+      alert('Xác nhận mật khẩu mới không khớp!');
+      return;
+    }
+    const updated = users.map((u) =>
+      u.username.toLowerCase() === passwordModalUser.username.toLowerCase()
+        ? { ...u, password: changePassVal.trim() }
+        : u
+    );
+    onUpdateUsers(updated);
+    showToast(`Đã thay đổi mật khẩu thành công cho tài khoản @${passwordModalUser.username}!`);
+    setPasswordModalUser(null);
+    setChangePassVal('');
+    setConfirmPassVal('');
+  };
+
   useEffect(() => {
     setActiveSubTab(initialTab);
   }, [initialTab]);
@@ -409,6 +438,20 @@ export const AdminUserManagement: React.FC<AdminUserManagementProps> = ({
                 </div>
 
                 <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPasswordModalUser(u);
+                      setChangePassVal('');
+                      setConfirmPassVal('');
+                    }}
+                    className="px-3 py-1.5 rounded-lg bg-cyan-950/60 hover:bg-cyan-900/60 border border-cyan-700/50 text-cyan-300 text-xs font-semibold cursor-pointer transition-colors flex items-center gap-1 shrink-0"
+                    title="Đổi mật khẩu tài khoản"
+                  >
+                    <KeyRound className="w-3.5 h-3.5" />
+                    <span>Đổi MK</span>
+                  </button>
+
                   {!isRoot && onUpdateSalarySecurity && (
                     <button
                       type="button"
@@ -952,6 +995,90 @@ export const AdminUserManagement: React.FC<AdminUserManagementProps> = ({
                   className="px-4 py-1.5 rounded-lg bg-cyan-600 text-white font-bold cursor-pointer"
                 >
                   Tạo Tài Khoản
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Đổi Mật Khẩu */}
+      {passwordModalUser && (
+        <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm animate-fade-in">
+          <div className="bg-[#0f172a] border border-cyan-500/40 rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <KeyRound className="w-4 h-4 text-cyan-400" />
+                <span>Đổi Mật Khẩu (@{passwordModalUser.username})</span>
+              </h3>
+              <button
+                type="button"
+                onClick={() => setPasswordModalUser(null)}
+                className="text-slate-400 hover:text-white cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleSavePasswordChange} className="space-y-3">
+              <div>
+                <label className="block text-xs text-slate-300 mb-1">Họ và tên</label>
+                <input
+                  type="text"
+                  value={passwordModalUser.fullName}
+                  disabled
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-slate-400 text-xs"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs text-slate-300 mb-1">Mật khẩu mới (tối thiểu 4 ký tự)</label>
+                <div className="relative">
+                  <input
+                    type={showPassToggle ? 'text' : 'password'}
+                    value={changePassVal}
+                    onChange={(e) => setChangePassVal(e.target.value)}
+                    placeholder="Nhập mật khẩu mới bảo mật"
+                    autoFocus
+                    className="w-full bg-slate-950 border border-slate-700 rounded-lg pl-3 pr-9 py-2 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassToggle((v) => !v)}
+                    className="absolute inset-y-0 right-0 px-2.5 flex items-center text-slate-400 hover:text-white cursor-pointer"
+                    title={showPassToggle ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                  >
+                    {showPassToggle ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs text-slate-300 mb-1">Xác nhận mật khẩu mới</label>
+                <input
+                  type={showPassToggle ? 'text' : 'password'}
+                  value={confirmPassVal}
+                  onChange={(e) => setConfirmPassVal(e.target.value)}
+                  placeholder="Nhập lại mật khẩu mới"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
+                  required
+                />
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2 border-t border-slate-800">
+                <button
+                  type="button"
+                  onClick={() => setPasswordModalUser(null)}
+                  className="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 text-xs font-semibold cursor-pointer"
+                >
+                  Hủy
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold cursor-pointer"
+                >
+                  Cập Nhật Mật Khẩu
                 </button>
               </div>
             </form>

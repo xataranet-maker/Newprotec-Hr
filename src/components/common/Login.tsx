@@ -109,12 +109,20 @@ export const Login: React.FC<LoginProps> = ({
     if (foundManager) {
       const storedPass = (foundManager.password || '').trim();
       const isRootNewprotec = (foundManager.username || '').trim().toLowerCase() === 'newprotec';
-      const isMatch =
-        !storedPass ||
-        storedPass === trimmedPass ||
-        (isRootNewprotec &&
-          storedPass === 'New123@' &&
-          (trimmedPass === '123' || trimmedPass.toLowerCase() === 'new123@'));
+      const isAdminUser = (foundManager.username || '').trim().toLowerCase() === 'admin';
+
+      let isMatch = false;
+      if (storedPass && storedPass !== 'New123@' && storedPass !== '123') {
+        isMatch = storedPass === trimmedPass;
+      } else {
+        if (isRootNewprotec) {
+          isMatch = !storedPass || storedPass === trimmedPass || trimmedPass === 'New123@' || trimmedPass === '123';
+        } else if (isAdminUser) {
+          isMatch = !storedPass || storedPass === trimmedPass || trimmedPass === '123';
+        } else {
+          isMatch = !storedPass || storedPass === trimmedPass;
+        }
+      }
 
       if (isMatch) {
         onLogin(foundManager);
@@ -163,9 +171,15 @@ export const Login: React.FC<LoginProps> = ({
       }
     }
 
-    // 4. Fallback for demo ease if matching admin or newprotec
+    // 4. Fallback for demo ease if matching admin or newprotec (only if custom password not set)
+    const newprotecAcc = users.find((u) => u.username.toLowerCase() === 'newprotec');
+    const adminAcc = users.find((u) => u.username.toLowerCase() === 'admin');
+    const newprotecCustom = newprotecAcc?.password && newprotecAcc.password.trim() !== 'New123@' && newprotecAcc.password.trim() !== '123';
+    const adminCustom = adminAcc?.password && adminAcc.password.trim() !== '123';
+
     if (
       trimmedUser.toLowerCase() === 'newprotec' &&
+      !newprotecCustom &&
       (trimmedPass === 'New123@' || trimmedPass.toLowerCase() === 'new123@' || trimmedPass === '123')
     ) {
       onLogin({
@@ -177,7 +191,11 @@ export const Login: React.FC<LoginProps> = ({
       });
       return;
     }
-    if (trimmedUser.toLowerCase() === 'admin' && trimmedPass === '123') {
+    if (
+      trimmedUser.toLowerCase() === 'admin' &&
+      !adminCustom &&
+      trimmedPass === '123'
+    ) {
       onLogin({
         username: 'admin',
         fullName: 'Root Admin',
