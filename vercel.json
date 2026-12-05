@@ -14,7 +14,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|robots\\.txt|sitemap\\.xml|app-version\\.json).*)",
+      "source": "/((?!api/|robots\\.txt|sitemap\\.xml|app-version\\.json|googlec53e9eb409065c8f\\.html).*)",
       "destination": "/index.html"
     }
   ]

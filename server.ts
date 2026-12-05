@@ -36,6 +36,12 @@ async function startServer() {
     return `${proto}://${host}`;
   };
 
+  app.get('/googlec53e9eb409065c8f.html', (_req, res) => {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.status(200).send('google-site-verification: googlec53e9eb409065c8f.html');
+  });
+
   app.get('/robots.txt', (req, res) => {
     const origin = resolvePublicOrigin(req);
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');

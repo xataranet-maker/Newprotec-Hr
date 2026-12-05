@@ -87,7 +87,7 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-          globIgnores: ['**/app-version.json'],
+          globIgnores: ['**/app-version.json', '**/google*.html'],
           ignoreURLParametersMatching: [/^v$/],
           maximumFileSizeToCacheInBytes: 10 * 1024 * 1024, // 10 MiB
           navigateFallbackDenylist: [
@@ -95,6 +95,7 @@ export default defineConfig(() => {
             /^\/robots\.txt$/,
             /^\/sitemap\.xml$/,
             /^\/app-version\.json$/,
+            /^\/google[a-z0-9]+\.html$/,
           ],
           runtimeCaching: [
             {
