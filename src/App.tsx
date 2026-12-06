@@ -1873,7 +1873,7 @@ export default function App() {
 
   return (
     <div className="flex h-dvh bg-[#020810] overflow-hidden text-slate-100 relative safe-area-inset-shell">
-      <GlassyWaveBackdrop variant="balanced" />
+      <GlassyWaveBackdrop variant={isQrcodeKioskAccount ? 'vivid' : 'balanced'} />
       {!isQrcodeKioskAccount && (
         <Sidebar
           tabs={visibleTabs}

@@ -608,7 +608,7 @@ export const AttendanceQRKiosk: React.FC<AttendanceQRKioskProps> = ({
         }`}
       >
         {/* Top Kiosk Header Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900/90 border border-slate-800 rounded-2xl shadow-xl px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-950/65 backdrop-blur-md border border-cyan-500/25 rounded-2xl shadow-xl px-4 py-3">
           <div className="flex items-center gap-3">
             <div
               className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${
@@ -641,7 +641,7 @@ export const AttendanceQRKiosk: React.FC<AttendanceQRKioskProps> = ({
           </div>
 
           {/* Mode Toggle Segmented Switch */}
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-950 border border-slate-800">
+          <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-950/80 border border-slate-800">
             <button
               type="button"
               onClick={() => setKioskMode('QR')}
@@ -672,7 +672,7 @@ export const AttendanceQRKiosk: React.FC<AttendanceQRKioskProps> = ({
             <button
               type="button"
               onClick={() => setIsIdleScreensaver(true)}
-              className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-cyan-500/40 text-cyan-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="px-3 py-1.5 rounded-lg bg-slate-800/85 hover:bg-slate-700 border border-cyan-500/40 text-cyan-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
               title="Chuyển sang màn hình nghỉ ngay (Tự động bật sau 60 giây không có người chấm công)"
             >
               <Moon className="w-3.5 h-3.5 text-cyan-400" />
@@ -688,7 +688,7 @@ export const AttendanceQRKiosk: React.FC<AttendanceQRKioskProps> = ({
               className={`px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                 isFullscreen
                   ? 'bg-amber-500/15 hover:bg-amber-500/25 border-amber-400/50 text-amber-200'
-                  : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200'
+                  : 'bg-slate-800/85 hover:bg-slate-700 border-slate-700 text-slate-200'
               }`}
               title={isFullscreen ? 'Thu nhỏ màn hình' : 'Phóng to toàn màn hình'}
             >
@@ -718,7 +718,7 @@ export const AttendanceQRKiosk: React.FC<AttendanceQRKioskProps> = ({
 
         {/* MODE 1: QR CODE KIOSK VIEW */}
         {kioskMode === 'QR' && (
-          <div className="bg-slate-900/90 border border-emerald-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div className="bg-slate-950/68 backdrop-blur-md border border-emerald-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
             <div className="md:col-span-5 flex flex-col items-center">
               <div className="p-4 sm:p-5 rounded-3xl bg-white shadow-[0_0_40px_rgba(16,185,129,0.2)] border-4 border-emerald-400/50">
                 {qrDataUrl ? (
@@ -740,7 +740,7 @@ export const AttendanceQRKiosk: React.FC<AttendanceQRKioskProps> = ({
             </div>
 
             <div className="md:col-span-7 space-y-5 min-w-0">
-              <div className="p-4 sm:p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2 text-center md:text-left">
+              <div className="p-4 sm:p-5 rounded-2xl bg-slate-950/75 border border-slate-800/90 space-y-2 text-center md:text-left">
                 <div className="flex flex-wrap items-center justify-center md:justify-between gap-2 text-xs text-slate-400">
                   <span className="flex items-center gap-1.5 uppercase font-bold tracking-wider text-cyan-300 whitespace-nowrap shrink-0">
                     <Clock className="w-4 h-4 text-cyan-400 shrink-0" />
