@@ -120,6 +120,31 @@ import {
 
 const MAX_VERCEL_BATCH_BYTES = 1_500_000;
 const FIRESTORE_MAX_SAFE_BYTES = 950_000;
+const SESSION_USER_STORAGE_KEY = 'app_current_user';
+const SESSION_TAB_STORAGE_KEY = 'app_active_tab';
+const SESSION_ITEM_STORAGE_KEY = 'app_active_item';
+const SESSION_VERIFIED_QR_STORAGE_KEY = 'app_verified_qr_pins';
+
+const sanitizeSessionUser = (user: UserAccount): UserAccount => ({
+  username: user.username,
+  fullName: user.fullName,
+  role: user.role,
+  ...(user.employeeId ? { employeeId: user.employeeId } : {}),
+  ...(user.department ? { department: user.department } : {}),
+});
+
+const getDefaultRouteForUser = (user: UserAccount): { tab: string; item: string } => {
+  if (user.role === 'staff') {
+    return { tab: 'home', item: 'personal_profile' };
+  }
+  if (user.role === 'qrcode') {
+    return { tab: 'home', item: 'qr_attendance_kiosk' };
+  }
+  if (user.role === 'security') {
+    return { tab: 'security', item: 'security_gate_log' };
+  }
+  return { tab: 'home', item: 'dashboard_home' };
+};
 
 const loadFromStorage = (key: string, defaultValue: any) => {
   try {
@@ -201,7 +226,13 @@ export default function App() {
     return INITIAL_USERS;
   });
 
-  const [currentUser, setCurrentUser] = useState<UserAccount | null>(null);
+  const [currentUser, setCurrentUser] = useState<UserAccount | null>(() => {
+    const saved = loadFromStorage(SESSION_USER_STORAGE_KEY, null);
+    if (saved && typeof saved === 'object' && typeof saved.username === 'string' && typeof saved.role === 'string') {
+      return sanitizeSessionUser(saved as UserAccount);
+    }
+    return null;
+  });
   const [qrRouteParams, setQrRouteParams] = useState<{ employeeId: string; token: string } | null>(() =>
     parseStaffQrParamsFromUrl()
   );
@@ -213,8 +244,14 @@ export default function App() {
   );
   const [initialSyncDone, setInitialSyncDone] = useState(false);
   const [viewingProfileStaff, setViewingProfileStaff] = useState<StaffRecord | null>(null);
-  const [activeTab, setActiveTab] = useState<string>('home');
-  const [activeItem, setActiveItem] = useState<string>('dashboard_home');
+  const [activeTab, setActiveTab] = useState<string>(() => {
+    const savedTab = loadFromStorage(SESSION_TAB_STORAGE_KEY, 'home');
+    return typeof savedTab === 'string' && savedTab ? savedTab : 'home';
+  });
+  const [activeItem, setActiveItem] = useState<string>(() => {
+    const savedItem = loadFromStorage(SESSION_ITEM_STORAGE_KEY, 'dashboard_home');
+    return typeof savedItem === 'string' && savedItem ? savedItem : 'dashboard_home';
+  });
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(() =>
     loadFromStorage('app_sidebar_collapsed', false)
@@ -222,7 +259,10 @@ export default function App() {
   const [showAppQR, setShowAppQR] = useState(false);
   const [showAppDownloadModal, setShowAppDownloadModal] = useState(false);
   const [language, setLanguage] = useState<Language>(() => loadFromStorage('app_lang', 'vi'));
-  const [verifiedQrPins, setVerifiedQrPins] = useState<Record<string, boolean>>({});
+  const [verifiedQrPins, setVerifiedQrPins] = useState<Record<string, boolean>>(() => {
+    const saved = loadFromStorage(SESSION_VERIFIED_QR_STORAGE_KEY, {});
+    return saved && typeof saved === 'object' ? saved : {};
+  });
 
   // --- PERSISTENT STATES (HOME, MULTI AUTO STAFF/TIMEKEEPING, HC & NS, ADMIN) ---
   const [staffRecords, setStaffRecords] = useState<StaffRecord[]>(() =>
@@ -847,6 +887,60 @@ export default function App() {
     return () => window.clearTimeout(fallbackTimer);
   }, [performSync]);
 
+  // Persist login session, active tab/item, and QR verification state for background/tray resume
+  useEffect(() => {
+    try {
+      if (currentUser) {
+        localStorage.setItem(SESSION_USER_STORAGE_KEY, JSON.stringify(sanitizeSessionUser(currentUser)));
+        localStorage.setItem(SESSION_TAB_STORAGE_KEY, JSON.stringify(activeTab));
+        localStorage.setItem(SESSION_ITEM_STORAGE_KEY, JSON.stringify(activeItem));
+      } else {
+        localStorage.removeItem(SESSION_USER_STORAGE_KEY);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [currentUser, activeTab, activeItem]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(SESSION_VERIFIED_QR_STORAGE_KEY, JSON.stringify(verifiedQrPins));
+    } catch {
+      // ignore storage errors
+    }
+  }, [verifiedQrPins]);
+
+  // Keep restored activeTab / activeItem aligned with user permissions
+  useEffect(() => {
+    if (!currentUser || visibleTabs.length === 0) return;
+    const isCurrentValid = visibleTabs.some(
+      (t) =>
+        t.id === activeTab &&
+        t.groups.some((g) => g.items.some((item) => item.id === activeItem))
+    );
+    if (!isCurrentValid) {
+      const def = getDefaultRouteForUser(currentUser);
+      setActiveTab(def.tab);
+      setActiveItem(def.item);
+    }
+  }, [currentUser, visibleTabs, activeTab, activeItem]);
+
+  // Refresh data silently when user brings app back from background / system tray
+  const lastResumeSyncRef = useRef<number>(0);
+  useEffect(() => {
+    const handleVisibilityResume = () => {
+      if (document.visibilityState !== 'visible') return;
+      const nowMs = Date.now();
+      if (nowMs - lastResumeSyncRef.current < 30_000) return;
+      lastResumeSyncRef.current = nowMs;
+      if (hasPulledInitial.current) {
+        void performSync(false);
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityResume);
+    return () => document.removeEventListener('visibilitychange', handleVisibilityResume);
+  }, [performSync]);
+
   useEffect(() => {
     if (!hasPulledInitial.current || (!currentUser && !isQrAuthorized)) return;
     if (skipNextAutoPush.current) {
@@ -1068,22 +1162,44 @@ export default function App() {
   );
 
   const handleLogin = useCallback((user: UserAccount) => {
+    const cleanUser = sanitizeSessionUser(user);
+    const defaultRoute = getDefaultRouteForUser(cleanUser);
     setViewingProfileStaff(null);
-    setCurrentUser(user);
-    if (user.role === 'staff') {
-      setActiveTab('home');
-      setActiveItem('personal_profile');
-    } else if (user.role === 'qrcode') {
-      setActiveTab('home');
-      setActiveItem('qr_attendance_kiosk');
-    } else if (user.role === 'security') {
-      setActiveTab('security');
-      setActiveItem('security_gate_log');
-    } else {
-      setActiveTab('home');
-      setActiveItem('dashboard_home');
+    setCurrentUser(cleanUser);
+    setActiveTab(defaultRoute.tab);
+    setActiveItem(defaultRoute.item);
+    try {
+      localStorage.setItem(SESSION_USER_STORAGE_KEY, JSON.stringify(cleanUser));
+      localStorage.setItem(SESSION_TAB_STORAGE_KEY, JSON.stringify(defaultRoute.tab));
+      localStorage.setItem(SESSION_ITEM_STORAGE_KEY, JSON.stringify(defaultRoute.item));
+    } catch {
+      // ignore storage errors
     }
   }, []);
+
+  const handleLogout = useCallback(() => {
+    try {
+      localStorage.removeItem(SESSION_USER_STORAGE_KEY);
+      localStorage.removeItem(SESSION_TAB_STORAGE_KEY);
+      localStorage.removeItem(SESSION_ITEM_STORAGE_KEY);
+      localStorage.removeItem(SESSION_VERIFIED_QR_STORAGE_KEY);
+    } catch {
+      // ignore storage errors
+    }
+    setViewingProfileStaff(null);
+    setVerifiedQrPins({});
+    setCurrentUser(null);
+  }, []);
+
+  // Auto-logout locked employee accounts if admin locked them while app was in background
+  useEffect(() => {
+    if (!currentUser || currentUser.role !== 'staff') return;
+    const empKey = (currentUser.employeeId || currentUser.username).trim().toLowerCase();
+    const matched = allStaff.find((s) => s.employeeId.trim().toLowerCase() === empKey);
+    if (matched?.isLocked) {
+      handleLogout();
+    }
+  }, [currentUser, allStaff, handleLogout]);
 
   if (!currentUser) {
     if (qrRouteParams) {
@@ -1334,7 +1450,7 @@ export default function App() {
       return (
         <AttendanceQRKiosk
           isStandaloneAccount={true}
-          onLogout={() => setCurrentUser(null)}
+          onLogout={handleLogout}
           allStaff={allStaff}
         />
       );
@@ -1376,7 +1492,7 @@ export default function App() {
           onUpdateAvatar={handleUpdateAvatar}
           viewerHasSalaryAccess={true}
           canManualAttendance={false}
-          onLogout={() => window.location.reload()}
+          onLogout={handleLogout}
         />
       );
     }
@@ -1443,7 +1559,7 @@ export default function App() {
         return (
           <AttendanceQRKiosk
             isStandaloneAccount={false}
-            onLogout={() => setCurrentUser(null)}
+            onLogout={handleLogout}
             allStaff={allStaff}
             onUpdateStaff={handleUpdateStaffInfo}
           />
@@ -1747,7 +1863,7 @@ export default function App() {
               pinUpdatedBy: loggedStaffRecord.employeeId,
             });
           }}
-          onBackToLogin={() => setCurrentUser(null)}
+          onBackToLogin={handleLogout}
         />
       );
     }
@@ -1776,7 +1892,7 @@ export default function App() {
           isCollapsed={isSidebarCollapsed}
           setIsCollapsed={setIsSidebarCollapsed}
           onOpenDownload={() => setShowAppDownloadModal(true)}
-          onLogout={() => window.location.reload()}
+          onLogout={handleLogout}
         />
       )}
       <div className="relative z-10 flex-1 flex flex-col h-full overflow-hidden w-full min-w-0">
@@ -1804,6 +1920,7 @@ export default function App() {
             syncDetail={syncDetail}
             onOpenQR={() => setShowAppQR(true)}
             hideOnMobile={currentUser.role === 'staff' && activeItem.toLowerCase() !== 'home_announcements'}
+            onLogout={handleLogout}
           />
         )}
 

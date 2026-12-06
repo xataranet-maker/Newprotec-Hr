@@ -148,6 +148,18 @@ function patchAndroidProject() {
         );
       }
     }
+    if (!manifest.includes('android:alwaysRetainTaskState')) {
+      manifest = manifest.replace(
+        '<activity',
+        '<activity\n            android:alwaysRetainTaskState="true"'
+      );
+    }
+    if (!manifest.includes('android:launchMode=')) {
+      manifest = manifest.replace(
+        '<activity',
+        '<activity\n            android:launchMode="singleTask"'
+      );
+    }
     fs.writeFileSync(manifestPath, manifest, 'utf8');
   }
 

@@ -1,4 +1,4 @@
-const { app, BrowserWindow, session, shell } = require('electron');
+const { app, BrowserWindow, Menu, Tray, nativeImage, session, shell } = require('electron');
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -33,6 +33,68 @@ const MIME_TYPES = {
 let server = null;
 let serverUrl = null;
 let mainWindow = null;
+let tray = null;
+let isQuitting = false;
+
+const gotSingleInstanceLock = app.requestSingleInstanceLock();
+if (!gotSingleInstanceLock) {
+  app.quit();
+}
+
+function restoreMainWindow() {
+  if (!mainWindow) {
+    createWindow();
+    return;
+  }
+  if (mainWindow.isMinimized()) {
+    mainWindow.restore();
+  }
+  if (!mainWindow.isVisible()) {
+    mainWindow.show();
+  }
+  mainWindow.focus();
+}
+
+function createSystemTray() {
+  if (tray) return;
+  try {
+    let trayIcon = nativeImage.createFromPath(ICON_PATH);
+    if (!trayIcon.isEmpty()) {
+      trayIcon = trayIcon.resize({ width: 16, height: 16 });
+    }
+    tray = new Tray(trayIcon);
+    tray.setToolTip('Newprotec Vina HRM (Đang chạy nền)');
+
+    const contextMenu = Menu.buildFromTemplate([
+      {
+        label: 'Mở Newprotec Vina HRM',
+        click: () => restoreMainWindow(),
+      },
+      {
+        label: 'Thu gọn xuống khay hệ thống',
+        click: () => {
+          if (mainWindow && mainWindow.isVisible()) {
+            mainWindow.hide();
+          }
+        },
+      },
+      { type: 'separator' },
+      {
+        label: 'Thoát hoàn toàn',
+        click: () => {
+          isQuitting = true;
+          app.quit();
+        },
+      },
+    ]);
+
+    tray.setContextMenu(contextMenu);
+    tray.on('click', () => restoreMainWindow());
+    tray.on('double-click', () => restoreMainWindow());
+  } catch (err) {
+    console.warn('System tray initialization skipped:', err?.message || err);
+  }
+}
 
 function startStaticServer() {
   return new Promise((resolve, reject) => {
@@ -87,6 +149,7 @@ function createWindow() {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
+      backgroundThrottling: false,
     },
   });
 
@@ -110,30 +173,48 @@ function createWindow() {
     mainWindow.loadURL(serverUrl);
   }
 
+  // Keep running in system tray without logging out when user closes or minimizes window
+  mainWindow.on('close', (event) => {
+    if (!isQuitting) {
+      event.preventDefault();
+      mainWindow.hide();
+    }
+  });
+
   mainWindow.on('closed', () => {
     mainWindow = null;
   });
 }
 
-app.whenReady().then(async () => {
-  session.defaultSession.setPermissionRequestHandler((_webContents, permission, callback) => {
-    const allowed = new Set(['media', 'fullscreen', 'clipboard-read', 'clipboard-sanitized-write', 'notifications']);
-    callback(allowed.has(permission));
+if (gotSingleInstanceLock) {
+  app.on('second-instance', () => {
+    restoreMainWindow();
   });
 
-  const started = await startStaticServer();
-  server = started.httpServer;
-  serverUrl = started.url;
-  createWindow();
+  app.whenReady().then(async () => {
+    session.defaultSession.setPermissionRequestHandler((_webContents, permission, callback) => {
+      const allowed = new Set(['media', 'fullscreen', 'clipboard-read', 'clipboard-sanitized-write', 'notifications']);
+      callback(allowed.has(permission));
+    });
 
-  app.on('activate', () => {
-    if (BrowserWindow.getAllWindows().length === 0) {
-      createWindow();
-    }
+    const started = await startStaticServer();
+    server = started.httpServer;
+    serverUrl = started.url;
+    createWindow();
+    createSystemTray();
+
+    app.on('activate', () => {
+      restoreMainWindow();
+    });
   });
+}
+
+app.on('before-quit', () => {
+  isQuitting = true;
 });
 
 app.on('window-all-closed', () => {
+  if (!isQuitting) return;
   if (server) {
     try {
       server.close();
@@ -141,7 +222,5 @@ app.on('window-all-closed', () => {
       // ignore
     }
   }
-  if (process.platform !== 'darwin') {
-    app.quit();
-  }
+  app.quit();
 });

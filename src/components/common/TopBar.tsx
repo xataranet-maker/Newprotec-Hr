@@ -20,6 +20,7 @@ interface TopBarProps {
   syncDetail?: string | null;
   onOpenQR?: () => void;
   hideOnMobile?: boolean;
+  onLogout?: () => void;
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
@@ -35,6 +36,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   syncDetail = null,
   onOpenQR,
   hideOnMobile = false,
+  onLogout,
 }) => {
   const [time, setTime] = useState<string>('');
   const [currentShift, setCurrentShift] = useState<'Ca Ngày' | 'Ca Đêm'>('Ca Ngày');
@@ -176,7 +178,8 @@ export const TopBar: React.FC<TopBarProps> = ({
           </div>
         ) : (
           <button
-            onClick={() => window.location.reload()}
+            type="button"
+            onClick={() => (onLogout ? onLogout() : window.location.reload())}
             className="p-1.5 rounded-lg bg-red-950/40 hover:bg-red-900/50 text-red-400 hover:text-red-300 border border-red-900/30 transition-colors cursor-pointer ml-1"
             title="Đăng xuất"
           >
